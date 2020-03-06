@@ -34,9 +34,11 @@ I have a user 7dtd-chrani-bot and a user sdtd_a18, both reside in their homes in
 ## Populate the "bot/options" folder
 Without those files, default options will be used, expecting 7dtd default options as well.
 
-	chrani-bot-tng/bot/options/module_telnet.json (minimal): { "host": "127.0.0.1", "port": 26900, "password": "" }
+	chrani-bot-tng/bot/options/module_telnet.json (minimal):
+		{ "host": "127.0.0.1", "port": 26900, "password": "" }
 
-	chrani-bot-tng/bot/options/module_webserver.json (minimal): {"host": "127.0.0.1", "port": 26905, "Flask_secret_key": "whateverisclever" }
+	chrani-bot-tng/bot/options/module_webserver.json (minimal):
+		{"host": "127.0.0.1", "port": 26905, "Flask_secret_key": "whateverisclever" }
 
 ## run app.py
 
