@@ -2,6 +2,7 @@
 ## Taking care of users
 
 we will create a new user for the bot and the gameserver, creating their own home-directory and adding them to the sudoers group, then taking steps to make the shell look good (optional)!
+
     sudo useradd -m -d /opt/pve_cw pve_cw
     sudo passwd pve_cw
 
@@ -14,11 +15,13 @@ we will create a new user for the bot and the gameserver, creating their own hom
     sudo cp /root/.bashrc /opt/pve_cw
     sudo chown pve_cw:pve_cw /opt/pve_cw/.bashrc
 If it ain't looking good now, you might need to add the standard shell to your /etc/passwd file. Find your user and take care that it ends like this one:
+
 	sudo nano -w /etc/passwd
 > pve_cw:<zero-width space>x:1000:1000:PvE Chrani World Administrator:/opt/pve_cw:/bin/bash
 
 ## Installing the 7dtd Gameserver
-we will become out new user, download steamcmd, create a directory for it, not arguing if it already exists (-p) and then extract steamcmd into it. we will then remove the steamcmd archive
+we will become our new user, download steamcmd, create a directory for it, not arguing if it already exists (-p) and then extract steamcmd into it. we will then remove the steamcmd archive
+
     su - pve_cw
 
 ### Installing steamcmd
@@ -40,6 +43,7 @@ we will become out new user, download steamcmd, create a directory for it, not a
 	
 ### Making required config adjustments
 GameName must NOT contain any spaces! The bot will not work correctly with spaces in GameName
+
     nano -w 7dtd_a18_SaveGames/pve_cw_xxxxxxxx.xml
 > <property name="TelnetPort"						value="26902"/>	
 > <property name="TelnetPassword"					value="supersecret"/>	
@@ -73,8 +77,8 @@ CTRL+b followed by , -> rename current window to chrani-bot-tng
 >     "password": "supersecret"
 > }
 
-	you might want to set the telnet buffer to a higher value if you use mods like Darkness Falls. 16k is too small for the extensive amount of entities
-		"max_telnet_buffer": 16384
+you might want to set the telnet buffer to a higher value if you use mods like Darkness Falls. 16k is too small for the extensive amount of entities
+> "max_telnet_buffer": 32768
 	
 #### setting up the webserver component
     nano -w chrani-bot-tng/bot/options/module_webserver.json
@@ -107,6 +111,7 @@ CTRL+b followed by d -> exit tmux
 	exit
 	
 To get back to our shell, all we have to do is to log in as our pve_cw user and get tmux back with
+
     tmux attach
 	
 ## Adding crash-recovery
