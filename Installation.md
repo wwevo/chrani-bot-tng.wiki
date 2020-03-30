@@ -15,7 +15,7 @@ we will create a new user for the bot and the gameserver, creating their own hom
     sudo chown pve_cw:pve_cw /opt/pve_cw/.bashrc
 If it ain't looking good now, you might need to add the standard shell to your /etc/passwd file. Find your user and take care that it ends like this one:
 	sudo nano -w /etc/passwd
-> pve_cw:x:1000:1000:PvE Chgani World Administrator:/opt/pve_cw:/bin/bash
+> pve_cw:<zero-width space>x:1000:1000:PvE Chrani World Administrator:/opt/pve_cw:/bin/bash
 
 ## Installing the 7dtd Gameserver
 we will become out new user, download steamcmd, create a directory for it, not arguing if it already exists (-p) and then extract steamcmd into it. we will then remove the steamcmd archive
