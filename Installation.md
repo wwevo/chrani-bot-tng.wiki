@@ -39,20 +39,22 @@ we will become our new user, download steamcmd, create a directory for it, not a
 > app_update 294420 validate  
 > quit  
 
-### Creating a folder for the logs
+### Creating a folder for the logs, savedgames and configs
 	mkdir -p 7dtd_a18_UserData 7dtd_a18_SaveGames 7dtd_a18_Logs
+
+### Copying standard config
 	cp 7dtd_a18/serverconfig.xml 7dtd_a18_SaveGames/pve_cw_xxxxxxxx.xml
 	
 ### Making required config adjustments
 GameName must NOT contain any spaces! The bot will not work correctly with spaces in GameName
 
     nano -w 7dtd_a18_SaveGames/pve_cw_xxxxxxxx.xml
-> <property name="TelnetPort"						value="26902"/>	 
-> <property name="TelnetPassword"					value="supersecret"/>  
-> <property name="AdminFileName"					value="pve_cw_admin.xml"/>  
-> <property name="UserDataFolder"					value="/opt/pve_cw/7dtd_a18_UserData" />  
-> <property name="SaveGameFolder"					value="/opt/pve_cw/7dtd_a18_SaveGames" />  
-> <property name="GameName"						value="pve_cw_xxxxxxxx" />  
+> \<property name="TelnetPort"						value="26902"/\>	 
+> \<property name="TelnetPassword"					value="supersecret"/\>  
+> \<property name="AdminFileName"					value="pve_cw_admin.xml"/\>  
+> \<property name="UserDataFolder"					value="/opt/pve_cw/7dtd_a18_UserData" /\>  
+> \<property name="SaveGameFolder"					value="/opt/pve_cw/7dtd_a18_SaveGames" /\>  
+> \<property name="GameName"						value="pve_cw_xxxxxxxx" /\>  
 
 ### start an independend session for our stuff
     tmux new-session -s pve_cw
