@@ -141,9 +141,9 @@ To get back to our shell, all we have to do is to log in as our pve_cw user and 
 > done 
 
 ### Start the dedicated server with crash-recovery
-	7dtd_a18/startserver_loop.sh
+    7dtd_a18/startserver_loop.sh
 
-#### Monitor
+## Monitor
 nothing much here for now. You could always open up another tmux window and run a tail on the latest logs
 
-	tail -f -- "$(find ./7dtd_a18_Logs/ -maxdepth 1 -type f -printf '%T@.%p\0' | sort -znr -t. -k1,2 | while IFS= read -r -d '' -r record ; do printf '%s' "$record" | cut -d. -f3- ; break ; done)"
+    tail -f -- "$(find ./7dtd_a18_Logs/ -maxdepth 1 -type f -printf '%T@.%p\0' | sort -znr -t. -k1,2 | while IFS= read -r -d '' -r record ; do printf '%s' "$record" | cut -d. -f3- ; break ; done)"
