@@ -22,6 +22,7 @@ If it ain't looking good now, you might need to add the standard shell to your /
 ## Installing the 7dtd Gameserver
 we will become our new user, download steamcmd, create a directory for it, not arguing if it already exists (-p) and then extract steamcmd into it. we will then remove the steamcmd archive
 
+### Becoming our user
     su - pve_cw
 
 ### Installing steamcmd
@@ -29,7 +30,7 @@ we will become our new user, download steamcmd, create a directory for it, not a
     mkdir -p steamcmd && tar xvzf steamcmd_linux.tar.gz -C ./steamcmd/
     rm steamcmd_linux.tar.gz
 
-### Installing the dedicated server (this is also how to update it!)
+### Installing the dedicated server
     mkdir -p 7dtd_a18
     ./steamcmd/steamcmd.sh
 
@@ -38,6 +39,7 @@ we will become our new user, download steamcmd, create a directory for it, not a
 > app_update 294420 validate  
 > quit  
 
+### Creating a folder for the logs
 	mkdir -p 7dtd_a18_UserData 7dtd_a18_SaveGames 7dtd_a18_Logs
 	cp 7dtd_a18/serverconfig.xml 7dtd_a18_SaveGames/pve_cw_xxxxxxxx.xml
 	
