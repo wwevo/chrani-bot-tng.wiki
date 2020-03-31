@@ -134,7 +134,7 @@ To get back to our shell, all we have to do is to log in as our pve_cw user and 
 > while true  
 > do  
 >         printf "%s\n\n" "current-loop = $count"  
->         7dtd_a18/7DaysToDieServer.x86_64 -logfile /opt/pve_cw/7dtd_a18_Logs/pve_cw_xxxxxxxx_`date +%Y-%m-%d_%H-%M-%S`.txt -quit -batchmode -nographics -dedicated -configfile=/opt/pve_cw/7dtd_a18_SaveGames/pve_cw_xxxxxxxx.xml  
+>         7dtd_a18/7DaysToDieServer.x86_64 -logfile /opt/pve_cw/7dtd_a18_Logs/pve_cw_xxxxxxxx_\`date +%Y-%m-%d_%H-%M-%S\`.txt -quit -batchmode -nographics -dedicated -configfile=/opt/pve_cw/7dtd_a18_SaveGames/pve_cw_xxxxxxxx.xml  
 >         printf "%s\n\n" "waiting for server to settle down"  
 >         sleep 10  
 >         count=$((count + 1))  
@@ -142,3 +142,8 @@ To get back to our shell, all we have to do is to log in as our pve_cw user and 
 
 ### Start the dedicated server with crash-recovery
 	7dtd_a18/startserver_loop.sh
+
+#### Monitor
+nothing much here for now. You could always open up another tmux window and run a tail on the latest logs
+
+	tail -f -- "$(find ./7dtd_a18_Logs/ -maxdepth 1 -type f -printf '%T@.%p\0' | sort -znr -t. -k1,2 | while IFS= read -r -d '' -r record ; do printf '%s' "$record" | cut -d. -f3- ; break ; done)"
