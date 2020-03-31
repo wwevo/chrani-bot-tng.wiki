@@ -59,7 +59,7 @@ CTRL+b followed by , -> rename current window to chrani-bot-tng
 ## Installing the chrani-bot-tng!
 ### Clone the sourcecode
     git clone https://github.com/wwevo/chrani-bot-tng.git
-    cd chrani-bot-tng && git pull origin testing && cd ..
+    cd chrani-bot-tng && git pull origin development && cd ..
 
 ### Setting up the python 3.7.x environment
     python -m venv cb-tng-venv
