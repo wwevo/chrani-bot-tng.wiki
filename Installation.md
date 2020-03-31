@@ -33,10 +33,10 @@ we will become our new user, download steamcmd, create a directory for it, not a
     mkdir -p 7dtd_a18
     ./steamcmd/steamcmd.sh
 
-> login anonymous
-> force_install_dir /opt/pve_cw/7dtd_a18
-> app_update 294420 validate
-> quit
+> login anonymous  
+> force_install_dir /opt/pve_cw/7dtd_a18  
+> app_update 294420 validate  
+> quit  
 
 	mkdir -p 7dtd_a18_UserData 7dtd_a18_SaveGames 7dtd_a18_Logs
 	cp 7dtd_a18/serverconfig.xml 7dtd_a18_SaveGames/pve_cw_xxxxxxxx.xml
@@ -45,12 +45,12 @@ we will become our new user, download steamcmd, create a directory for it, not a
 GameName must NOT contain any spaces! The bot will not work correctly with spaces in GameName
 
     nano -w 7dtd_a18_SaveGames/pve_cw_xxxxxxxx.xml
-> <property name="TelnetPort"						value="26902"/>	
-> <property name="TelnetPassword"					value="supersecret"/>	
-> <property name="AdminFileName"					value="pve_cw_admin.xml"/>
-> <property name="UserDataFolder"					value="/opt/pve_cw/7dtd_a18_UserData" />
-> <property name="SaveGameFolder"					value="/opt/pve_cw/7dtd_a18_SaveGames" />
-> <property name="GameName"							value="pve_cw_xxxxxxxx" />
+> <property name="TelnetPort"						value="26902"/>	 
+> <property name="TelnetPassword"					value="supersecret"/>  
+> <property name="AdminFileName"					value="pve_cw_admin.xml"/>  
+> <property name="UserDataFolder"					value="/opt/pve_cw/7dtd_a18_UserData" />  
+> <property name="SaveGameFolder"					value="/opt/pve_cw/7dtd_a18_SaveGames" />  
+> <property name="GameName"						value="pve_cw_xxxxxxxx" />  
 
 ### start an independend session for our stuff
     tmux new-session -s pve_cw
@@ -71,22 +71,22 @@ CTRL+b followed by , -> rename current window to chrani-bot-tng
 ### Setting up the bots modules
 #### setting up the telnet component
     nano -w chrani-bot-tng/bot/options/module_telnet.json
-> {
->     "host": "127.0.0.1",
->     "port": 26902,
->     "password": "supersecret"
-> }
+> {  
+>     "host": "127.0.0.1",  
+>     "port": 26902,  
+>     "password": "supersecret"  
+> }  
 
 you might want to set the telnet buffer to a higher value if you use mods like Darkness Falls. 16k is too small for the extensive amount of entities
 > "max_telnet_buffer": 32768
 	
 #### setting up the webserver component
     nano -w chrani-bot-tng/bot/options/module_webserver.json
-> {
->     "host": "YOUR PUBLIC SERVER IP",
->     "port": 26905,
->     "Flask_secret_key": "whateverisclever"
-> }
+> {  
+>     "host": "YOUR PUBLIC SERVER IP",  
+>     "port": 26905,  
+>     "Flask_secret_key": "whateverisclever"  
+> }  
 
 ## Making things Go!
 ### Creating required shells
@@ -116,19 +116,19 @@ To get back to our shell, all we have to do is to log in as our pve_cw user and 
 	
 ## Adding crash-recovery
     nano -w 7dtd_a18/startserver_loop.sh
-> #!/bin/bash
-> export LD_LIBRARY_PATH=/opt/pve_cw/7dtd_a18
->
-> count=1
-> printf "%s\n\n" "starting infinite serverloop"
->
-> while true
-> do
->         printf "%s\n\n" "current-loop = $count"
->         7dtd_a18/7DaysToDieServer.x86_64 -logfile /opt/pve_cw/7dtd_a18_Logs/pve_cw_xxxxxxxx_`date +%Y-%m-%d_%H-%M-%S`.txt -quit -batchmode -nographics -dedicated -configfile=/opt/pve_cw/7dtd_a18_SaveGames/pve_cw_xxxxxxxx.xml
->         printf "%s\n\n" "waiting for server to settle down"
->         sleep 10
->         count=$((count + 1))
+> #!/bin/bash  
+> export LD_LIBRARY_PATH=/opt/pve_cw/7dtd_a18  
+>  
+> count=1  
+> printf "%s\n\n" "starting infinite serverloop"  
+>   
+> while true  
+> do  
+>         printf "%s\n\n" "current-loop = $count"  
+>         7dtd_a18/7DaysToDieServer.x86_64 -logfile /opt/pve_cw/7dtd_a18_Logs/pve_cw_xxxxxxxx_`date +%Y-%m-%d_%H-%M-%S`.txt -quit -batchmode -nographics -dedicated -configfile=/opt/pve_cw/7dtd_a18_SaveGames/pve_cw_xxxxxxxx.xml  
+>         printf "%s\n\n" "waiting for server to settle down"  
+>         sleep 10  
+>         count=$((count + 1))  
 > done 
 
 ### Start the dedicated server with crash-recovery
