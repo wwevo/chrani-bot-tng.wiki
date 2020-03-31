@@ -68,25 +68,34 @@ CTRL+b followed by , -> rename current window to chrani-bot-tng
     pip install --upgrade pip
     pip install -r chrani-bot-tng/requirements.txt
 
-### Setting up the bots modules
-#### setting up the telnet component
-    nano -w chrani-bot-tng/bot/options/module_telnet.json
+### setting up the telnet component (minimum settings for 7dtd)
+host would be your IP address, or if the bot is on the same machine, localhost  
+port + password is what you have set up in your 7dtd serverconfig  
+
+    chrani-bot-tng/bot/options/module_telnet.json
 > {  
 >     "host": "127.0.0.1",  
 >     "port": 26902,  
 >     "password": "supersecret"  
 > }  
 
-you might want to set the telnet buffer to a higher value if you use mods like Darkness Falls. 16k is too small for the extensive amount of entities
+You might want to set the telnet buffer to a higher value if you have a high-pop server or are using mods like
+Darkness Falls. the standard 16k is too small for extensive amount of entities
 > "max_telnet_buffer": 32768
 	
-#### setting up the webserver component
-    nano -w chrani-bot-tng/bot/options/module_webserver.json
+### setting up the webserver component
+host would be your servers public IP address
+port and secret-key can be whatever you feel is clever
+
+    chrani-bot-tng/bot/options/module_webserver.json
 > {  
 >     "host": "YOUR PUBLIC SERVER IP",  
 >     "port": 26905,  
 >     "Flask_secret_key": "whateverisclever"  
-> }  
+> }
+
+With those two files in place and some sensible data to populate them, the bot should start up and provide it's
+webinterface and should start listening to the games telnet.
 
 ## Making things Go!
 ### Creating required shells
